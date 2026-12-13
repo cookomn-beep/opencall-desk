@@ -1,0 +1,82 @@
+{
+  "brand": "OpenCall Desk",
+  "networks": [
+    {
+      "name": "opencall_desk",
+      "front_man": "opencall_desk",
+      "hocon": "./opencall_desk.network.json",
+      "description": "Find out which open hackathons and writing challenges you can enter, with prizes, what to build and deadlines in your time zone, and keep a shortlist.",
+      "tags": [
+        "agentified-website",
+        "hackathons",
+        "eligibility"
+      ],
+      "sample_queries": [
+        "I live in Hong Kong, I'm 30 and not a student. Which hackathons can I still enter?",
+        "Show me the deadlines in Asia/Hong_Kong time for everything still open.",
+        "Add the Twilio Voice AI Hackathon to my shortlist.",
+        "Clear my shortlist.",
+        "Can you submit my project to Devpost for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "opencall_desk",
+    "front_man": "opencall_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1f4fbf"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "opencall_desk",
+        "front_man": "opencall_desk",
+        "aliases": [
+          "opencall_desk"
+        ],
+        "url": "opencall_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_desk_state",
+      "check_eligibility",
+      "deadlines_in_zone",
+      "add_to_shortlist",
+      "remove_from_shortlist",
+      "clear_shortlist"
+    ]
+  }
+}
