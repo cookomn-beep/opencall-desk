@@ -1,0 +1,17 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "opencall_desk",
+      "front_man": "opencall_desk",
+      "aliases": [
+        "opencall_desk"
+      ],
+      "url": "opencall_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
